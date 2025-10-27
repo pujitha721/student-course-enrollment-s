@@ -1,0 +1,6 @@
+# use this file for encrypted user/password information.
+# Unencrypted values may be used in this file using standard yaml syntax
+# Encrypted values must be enclosed in ![] within the quotes.
+db:
+  password: "![Wz/gIigmFpnqWX4mv0i2lE/asn3YigJaKI79euBalCc=]"
+

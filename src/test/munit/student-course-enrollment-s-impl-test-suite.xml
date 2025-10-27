@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="student-course-enrollment-s-impl-test-suite.xml" />
+	<munit:test name="student-course-enrollment-s-impl-test-suite-course-list-sub-flowTest" doc:id="9b4e665c-e662-4b06-b049-f8a49569861c" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="53302ee0-cb4b-4057-af08-eccd91153abb" processor="sub-flow">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="course-list-sub-flow" attributeName="name" />
+					<munit-tools:with-attribute whereValue="630fbe24-47d6-43a1-b2c7-629c61168de3" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="2480652c-4f98-41f9-94b7-b91517b2371b" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="common-select-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="873ba852-2b66-4ff6-b1f7-d1ae9498a235" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to course-list-sub-flow" doc:id="5b6a44e2-23bf-48d5-81da-2ca43575cfc7" name="course-list-sub-flow"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="student-course-enrollment-s-impl-test-suite-list-of-courses-enrolled-impl-sub-flowTest" doc:id="bac93bca-a03a-4d2b-a6c0-8682b50046da" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="55e93061-fcb8-434b-b2e3-25e125399127" processor="flow-ref">
+				<munit-tools:with-attributes>
+					<munit-tools:with-attribute whereValue="common-select-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="65dafd0e-239d-4472-a121-e0ea917e3857" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="d9d4dfd3-95ce-4228-945f-af31bf6e6b40" processor="sub-flow">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="list-of-courses-enrolled-impl-sub-flow" attributeName="name" />
+					<munit-tools:with-attribute whereValue="66a0d175-6a4f-4721-83a0-7f35e09cb794" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to list-of-courses-enrolled-impl-sub-flow" doc:id="5c6416de-f53b-4449-81f2-1f3676851598" name="list-of-courses-enrolled-impl-sub-flow"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="student-course-enrollment-s-impl-test-suite-list-of-students-enrolled-impl-sub-flowTest" doc:id="79cc751e-4057-46a9-8b3b-bb20be6d66f0" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="74c0522b-0140-47fc-8ef4-f05bedb3f8be" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Flow Reference" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="68c86494-0fe2-4e2d-ab6a-2734c2010e7d" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="209e233b-866f-4914-b9a4-9024765f343b" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Flow Reference" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="68c86494-0fe2-4e2d-ab6a-2734c2010e7d" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to list-of-students-enrolled-impl-sub-flow" doc:id="7578b8ba-c53b-40c1-a6ed-ef2671a2df04" name="list-of-students-enrolled-impl-sub-flow"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="student-course-enrollment-s-impl-test-suite-course-enrollment-impl-sub-flowTest" doc:id="8a623efd-96c3-4541-b127-543f6e18eac3" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="9505017f-c181-4959-920e-30a387d7372a" processor="sub-flow">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="course-enrollment-impl-sub-flow" attributeName="name" />
+					<munit-tools:with-attribute whereValue="d580d3f0-7096-45a9-a658-0314cc262516" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="177bcdb2-15f8-45b6-8acd-8916e3b5d772" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="common-insert-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="2a2b82a6-4340-44c9-b5b9-34812fa829cc" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to course-enrollment-impl-sub-flow" doc:id="9f418a47-0e46-437d-9e8b-1fdf789e8493" name="course-enrollment-impl-sub-flow"/>
+		</munit:execution>
+	</munit:test>
+
+
+</mule>

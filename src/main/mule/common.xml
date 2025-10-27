@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:db="http://www.mulesoft.org/schema/mule/db" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd">
+	<sub-flow name="common-select-sub-flow" doc:id="eeacc3bd-7053-4c33-b719-5c617cc737ab" >
+		<logger level="INFO" doc:name="Start" doc:id="7e40c8a9-69bf-4104-a47d-934e557fbc53" message='flow "common-select-sub-flow" started'/>
+		<db:select doc:name="get details of courses and students" doc:id="267a4480-8028-4b9c-85b8-5324638acf7c" config-ref="Database_Config">
+			<db:sql ><![CDATA[#[payload]]]></db:sql>
+			<db:input-parameters ><![CDATA[#[vars.content]]]></db:input-parameters>
+		</db:select>
+		<logger level="INFO" doc:name="End" doc:id="ebfdb398-1e64-4edc-aa7f-650599ba225e" message='flow "common-select-sub-flow" ended'/>
+	</sub-flow>
+	<sub-flow name="common-insert-sub-flow" doc:id="99c7c312-24a8-4b26-88f5-2e42f0fe50f9" >
+		<logger level="INFO" doc:name="Start" doc:id="732b19bd-3029-4c01-8eb0-68879ccf1e0b" message='flow "common-insert-sub-flow" started' />
+		<db:insert doc:name="inserting student and course enrollment details" doc:id="92bccb70-27de-4bff-8432-2cf643b5b135" config-ref="Database_Config">
+			<db:sql ><![CDATA[#[payload]]]></db:sql>
+			<db:input-parameters ><![CDATA[#[vars.content]]]></db:input-parameters>
+		</db:insert>
+		<logger level="INFO" doc:name="End" doc:id="72306d5d-5be7-4596-97d5-0b56dcb4e0e3" message='flow "common-insert-sub-flow" ended' />
+	</sub-flow>
+</mule>

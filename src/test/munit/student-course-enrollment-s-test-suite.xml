@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="student-course-enrollment-s-test-suite.xml" />
+	<munit:test name="APIKIT:BAD_REQUEST" doc:id="39d29484-88de-4978-bd4f-d236e528bd65" description="Test" expectedErrorType="APIKIT:BAD_REQUEST">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:APIKIT:BAD_REQUEST" doc:id="be2134db-e8b5-42f3-97f8-7c88afdb3aa4" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="17791144-d600-40d1-908a-239627c481db" name="student-course-enrollment-s-main"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_FOUND" doc:id="a7ed3513-51dd-4373-b9ca-f961010da684" description="Test" expectedErrorType="APIKIT:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:APIKIT:APIKIT:NOT_FOUND" doc:id="363e0224-c181-433a-b3fa-6119d8cf898e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="e18fafc7-93b8-4424-90b7-9924c0a9c3f2" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:METHOD_NOT_ALLOWED" doc:id="568d2b5c-11a5-4100-aea5-63fbed103b51" description="Test" expectedErrorType="APIKIT:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:APIKIT:METHOD_NOT_ALLOWED" doc:id="f59946e4-8bf8-4d2c-aceb-5a5a9104bcf2" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="dc001593-93e0-41c1-9e71-6f28826c6f91" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_ACCEPTABLE" doc:id="fee439d5-0d91-4959-a3a6-603b9f97b7b0" description="Test" expectedErrorType="APIKIT:NOT_ACCEPTABLE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:APIKIT:NOT_ACCEPTABLE" doc:id="b904d17e-5883-4e7d-ae94-9004eb5fffaa" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_ACCEPTABLE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="2b64045f-634e-4231-8569-0c18413c1bb9" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:UNSUPPORTED_MEDIA_TYPE" doc:id="a14277c4-a05d-4ed1-adf2-c03260ee2be3" description="Test" expectedErrorType="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:APIKIT:UNSUPPORTED_MEDIA_TYPE" doc:id="a42e2b3f-8c6e-41c1-9707-48bd67c3e87b" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:UNSUPPORTED_MEDIA_TYPE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="bf79a4b0-5b4c-46ff-a526-68784279b3a8" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_IMPLEMENTED" doc:id="40ee6452-f07d-406f-8293-4e6c3255dc18" description="Test" expectedErrorType="APIKIT:NOT_IMPLEMENTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:APIKIT:APIKIT:NOT_IMPLEMENTED" doc:id="cb06efa8-cee4-42a2-b709-0a54f34c7ded" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_IMPLEMENTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="e01962e3-c5af-4888-b13a-64e8d9077aff" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:BAD_GATEWAY" doc:id="64b4a881-8249-40d9-9659-effdafff7dbd" description="Test" expectedErrorType="HTTP:BAD_GATEWAY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:HTTP:BAD_GATEWAY" doc:id="60c5e0e8-4bba-463c-9f03-c6699be98811" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_GATEWAY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="4dcc1a34-027a-4063-a6a7-4a8d08176fa8" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:BAD_REQUEST" doc:id="87dc0f6a-5bbf-43d2-9efa-c970a0825875" description="Test" expectedErrorType="HTTP:BAD_REQUEST" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:HTTP:BAD_REQUEST" doc:id="2d78d8d8-33b8-4803-8145-dad692218d46" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="e8c87df5-a5e6-4e19-8ad3-967bd81adbdf" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:NOT_FOUND" doc:id="dfea8eb1-6cd4-4534-a295-bcefb52285e3" description="Test" expectedErrorType="HTTP:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:HTTP:NOT_FOUND" doc:id="fd9d9642-3e13-40a8-84e6-d9ba71cc38c5" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="25901457-370e-4c7f-a849-44ce8ead42ed" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:METHOD_NOT_ALLOWED" doc:id="c4aaa41c-ec0b-445e-9d85-b954e603de2f" description="Test" expectedErrorType="HTTP:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:HTTP:METHOD_NOT_ALLOWED" doc:id="a4ec9f2e-b700-49d8-9552-d5cbf5e3d508" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="dbb4d17f-4f41-4022-a4f0-0eaaa63bb690" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:BAD_SQL_SYNTAX" doc:id="37444d7e-1040-4552-aa7d-f2224c34bf50" description="Test" expectedErrorType="DB:BAD_SQL_SYNTAX" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:DB:BAD_SQL_SYNTAX" doc:id="c0715872-f6d5-48d0-aa80-a65f5d4aa804" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:BAD_SQL_SYNTAX" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="a5f66416-2a96-4be2-8515-0fc830bb3271" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:CONNECTIVITY" doc:id="8918bf9b-72a1-49de-ae9f-f642a3e41d04" description="Test" expectedErrorType="DB:CONNECTIVITY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:DB:CONNECTIVITY" doc:id="98315aaa-1e27-4ac8-a374-e631dd1c4608" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="beb0d97e-00fd-4b02-9db0-5b78a4dcd55a" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:QUERY_EXECUTION" doc:id="9013137f-8b09-4ace-9747-5c0e06af07bd" description="Test" expectedErrorType="DB:QUERY_EXECUTION" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:DB:QUERY_EXECUTION" doc:id="794308de-bab8-48f6-bbee-628975908b9c" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:QUERY_EXECUTION" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="0dadac30-77b1-4121-bd81-9102458ab93a" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:RETRY_EXHAUSTED" doc:id="5300a594-6e61-4858-9c83-741ff3cf24d8" description="Test" expectedErrorType="DB:RETRY_EXHAUSTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when:DB:RETRY_EXHAUSTED" doc:id="224a2e2e-88da-444c-a137-847afce51e8e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-course-enrollment-s-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:RETRY_EXHAUSTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-course-enrollment-s-main" doc:id="bf05605f-cbac-4301-a2eb-87289b1979e9" name="student-course-enrollment-s-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="student-course-enrollment-s-test-suite-post:\courseEnrollment:application\json:student-course-enrollment-s-configTest" doc:id="d7d8a409-fd40-4dbf-b63e-7b1093da7424" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="2cfde1b1-85d8-456c-9fcc-6beb6319ba3e" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="course-enrollment-impl-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="ab862a3d-a9ca-4101-8356-9306417b2976" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post:\courseEnrollment:application\json:student-course-enrollment-s-config" doc:id="98b60d94-dc5b-49cb-baa2-b276ad497b13" name="post:\courseEnrollment:application\json:student-course-enrollment-s-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="student-course-enrollment-s-test-suite-get:\courseList:student-course-enrollment-s-configTest" doc:id="b3067d36-3344-4c86-bdd2-f7b8511e1176" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="7d8f7bc7-b08d-49ce-843d-8362801c159b" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="course-list-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="b06bcb5a-487c-4155-83e4-766cfe478171" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to get:\courseList:student-course-enrollment-s-config" doc:id="bce34c18-515b-4a1a-848e-cd95d7010771" name="get:\courseList:student-course-enrollment-s-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="student-course-enrollment-s-test-suite-get:\listOfCoursesEnrolled\(studentId):student-course-enrollment-s-configTest" doc:id="2acd5863-4def-4ee7-b323-259925cbbfb1" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="32056b88-5b73-4580-ab97-80f771f8da07" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="list-of-courses-enrolled-impl-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="05585e23-4e52-4139-941c-1107b0142046" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to get:\listOfCoursesEnrolled\(studentId):student-course-enrollment-s-config" doc:id="ebdd39ce-f88d-4587-813d-47bfd2487bba" name="get:\listOfCoursesEnrolled\(studentId):student-course-enrollment-s-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="student-course-enrollment-s-test-suite-get:\listOfStudentsEnrolled\(courseId):student-course-enrollment-s-configTest" doc:id="360a0778-0a79-429b-a46e-9e87ee7c2a57" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="9eedf213-00d4-4484-8999-5588c4813b54" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="list-of-students-enrolled-impl-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="033f3c42-c7f3-4669-91b8-baeb3943a894" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to get:\listOfStudentsEnrolled\(courseId):student-course-enrollment-s-config" doc:id="b34ad32f-033a-4ed0-a379-08ff2bc04dcc" name="get:\listOfStudentsEnrolled\(courseId):student-course-enrollment-s-config"/>
+		</munit:execution>
+	</munit:test>
+
+
+</mule>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="course-list-sub-flow" doc:id="630fbe24-47d6-43a1-b2c7-629c61168de3" >
+		<logger level="INFO" doc:name="Start" doc:id="5218a12a-0b04-4f60-aa3b-6a33bdd4c363" message='Flow "course-list-sub-flow" started' />
+		<set-payload value="#[output application/json&#10;---&#10;attributes.queryParams.query]" doc:name="Setting the Payload" doc:id="cc74355e-5a2d-4ab7-b326-dd1a69b827cf" />
+		<flow-ref doc:name="common-select-sub-flow" doc:id="873ba852-2b66-4ff6-b1f7-d1ae9498a235" name="common-select-sub-flow"/>
+		<ee:transform doc:name="coursesList" doc:id="d3095ffb-c22a-4879-823e-10ef9ac30aac" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[ %dw 2.0 output application/json 
+ --- 
+ payload ]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="End" doc:id="7ed0f52a-be32-4b46-8cbe-50c2da0d9512" message='flow "course-list-sub-flow" ended' />
+	
+</sub-flow>
+	<sub-flow name="list-of-courses-enrolled-impl-sub-flow" doc:id="66a0d175-6a4f-4721-83a0-7f35e09cb794" >
+		<logger level="INFO" doc:name="Start" doc:id="4544024b-2bae-485b-ac05-4da8397331c4" message='flow "list-of-courses-enrolled-impl-sub-flow"started' />
+		<set-payload value="#[output application/json&#10;---&#10;attributes.queryParams.query]" doc:name="Setting the  Payload" doc:id="602f0c95-ae5f-4fe3-aca7-cf2f008a151f" />
+		<flow-ref doc:name="common-select-sub-flow" doc:id="65dafd0e-239d-4472-a121-e0ea917e3857" name="common-select-sub-flow"/>
+		<ee:transform doc:name="list of courses" doc:id="4d30657c-31f2-4348-9248-1dafb9324098" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[ %dw 2.0
+ output application/json
+ --- 
+  payload ]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="End" doc:id="273e45a6-4273-4fd8-b4e5-ce533178c2ba" message='flow "list-of-courses-enrolled-impl-sub-flow" ended' />
+	
+</sub-flow>
+	<sub-flow name="list-of-students-enrolled-impl-sub-flow" doc:id="0941e937-9c5e-4189-be7d-1216e6b5687c" >
+		<logger level="INFO" doc:name="Start" doc:id="0ba6e84e-c5c6-48e1-901b-441ac2f75e16" message='flow "list-of-students-enrolled-impl-sub-flow" started' />
+		<set-payload value="#[output application/json&#10;---&#10;attributes.queryParams.query]" doc:name="Setting the  Payload" doc:id="521a9f3f-cd83-430d-9578-819347ac2dc3" />
+		<flow-ref doc:name="Flow Reference" doc:id="68c86494-0fe2-4e2d-ab6a-2734c2010e7d" name="common-select-sub-flow"/>
+		<ee:transform doc:name="list of students" doc:id="6a3f70f1-ee68-4a37-ba25-7441933d3447" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[ %dw 2.0 output application/json
+ ---
+ payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="End" doc:id="2f84b5b1-a5d9-4e4a-b717-a20d6f24d5a7" message='flow "list-of-students-enrolled-impl-sub-flow" ended' />
+	
+</sub-flow>
+	<sub-flow name="course-enrollment-impl-sub-flow" doc:id="d580d3f0-7096-45a9-a658-0314cc262516" >
+		<logger level="INFO" doc:name="Start" doc:id="5f3a735a-f280-4fbf-be87-8a344374d4a9" message='flow "course-enrollment-impl-sub-flow" started' />
+		<set-payload value="#[output application/json&#10;---&#10;attributes.queryParams.query]" doc:name="Setting the  Payload" doc:id="3e97e416-7658-4ef2-a7dd-89f0627b01a5" />
+		<flow-ref doc:name="common-insert-sub-flow" doc:id="2a2b82a6-4340-44c9-b5b9-34812fa829cc" name="common-insert-sub-flow"/>
+		<ee:transform doc:name="payload" doc:id="6d994284-1fbf-49c3-b060-4bad4e53419f" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="End" doc:id="d116c2e6-cd7e-4740-ac08-49f5b4d2edf6" message='flow "course-enrollment-impl-sub-flow" ended'/>
+	
+</sub-flow>
+	<sub-flow name="student-registration-impl-sub-flow" doc:id="1218e53c-9c36-4c4c-8237-4ae028157690" >
+		<logger level="INFO" doc:name="Start" doc:id="a0f2f810-1477-48e2-bbce-98469062f44e" message='flow "student-registration-impl-sub-flow" started' />
+		<set-variable value="#[output application/json&#10;---&#10;payload]" doc:name="Set content Variable" doc:id="ec00c33c-cf4a-4d39-b490-9ed65732340c" variableName="content" />
+		<!-- [STUDIO:"Setting the  Payload"]<set-payload value="#[payload.query&#93;" doc:name="Setting the  Payload" doc:id="a0f82cae-fdfd-4285-b4b8-de0b23040394" /> [STUDIO] -->
+		<set-payload value="#[output application/json&#10;---&#10;attributes.queryParams.query]" doc:name="Set Payload" doc:id="885e8b78-2046-4c2a-bb57-0af71c34b275" />
+		<flow-ref doc:name="common-insert-sub-flow" doc:id="da0b0376-86b7-4ab3-a62b-724808286eef" name="common-insert-sub-flow"/>
+		<ee:transform doc:name="payload" doc:id="bf8f1b3e-3463-4588-822c-39cc23e77aaf">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="End" doc:id="1e379d43-edac-45f8-8261-4512afae8531" message='flow "student-registration-impl-sub-flow" ended' />
+	</sub-flow>
+</mule>

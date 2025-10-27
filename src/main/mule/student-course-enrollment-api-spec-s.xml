@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
+    <flow name="student-course-enrollment-s-main">
+        <http:listener config-ref="orders-prc-api-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:router config-ref="student-course-enrollment-s-config" />
+    </flow>
+    <flow name="post:\courseEnrollment:application\json:student-course-enrollment-s-config">
+        <flow-ref doc:name="course-enrollment-impl-sub-flow" doc:id="ab862a3d-a9ca-4101-8356-9306417b2976" name="course-enrollment-impl-sub-flow" />
+    </flow>
+    <flow name="post:\studentRegistration:application\json:student-course-enrollment-s-config">
+        <flow-ref doc:name="student-registration-impl-sub-flow" doc:id="d5dd9cd6-a48d-44de-ab22-9de1e8991aed" name="student-registration-impl-sub-flow" />
+    </flow>
+    <flow name="get:\courseList:student-course-enrollment-s-config">
+		<flow-ref doc:name="course-list-sub-flow" doc:id="b06bcb5a-487c-4155-83e4-766cfe478171" name="course-list-sub-flow" />
+    </flow>
+    <flow name="get:\listOfCoursesEnrolled\(studentId):student-course-enrollment-s-config">
+		<flow-ref doc:name="list-of-courses-enrolled-impl-sub-flow" doc:id="05585e23-4e52-4139-941c-1107b0142046" name="list-of-courses-enrolled-impl-sub-flow" />
+    </flow>
+    <flow name="get:\listOfStudentsEnrolled\(courseId):student-course-enrollment-s-config">
+		<flow-ref doc:name="list-of-students-enrolled-impl-sub-flow" doc:id="033f3c42-c7f3-4669-91b8-baeb3943a894" name="list-of-students-enrolled-impl-sub-flow" />
+    </flow>
+</mule>
